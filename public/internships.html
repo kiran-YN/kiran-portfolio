@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internships | Kiran Y N</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .intern-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .intern-company {
+      color: var(--blue);
+      font-weight: 600;
+      font-size: 15px;
+      margin-top: 2px;
+    }
+    .intern-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .intern-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 16px 0;
+    }
+    .section-mini-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    /* Certificate PDF Preview Modal */
+    .cert-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(2px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .cert-modal.open {
+      display: flex;
+    }
+    .cert-modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 880px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+    .cert-modal-header {
+      padding: 15px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .cert-modal-header h3 {
+      font-size: 17px;
+      color: var(--text-main);
+    }
+    .cert-close {
+      background: var(--grey-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .cert-close:hover {
+      background: var(--pink-soft);
+      color: var(--pink);
+      border-color: var(--pink);
+    }
+    .cert-modal-body {
+      padding: 16px 22px 22px;
+      background: var(--bg-cream);
+    }
+    .cert-frame {
+      width: 100%;
+      height: 68vh;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav>
+    <a href="index.html" class="logo">
+      <span class="logo-badge">KY</span>
+      <span>Kiran Y N</span>
+    </a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="internships.html" class="active">Internships</a></li>
+      <li><a href="achievements.html">Achievements</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="resume.html">Resume</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+
+    <div class="page-header">
+      <h1>Internships &amp; Industrial Training</h1>
+      <p>Industry exposure, hardware/software engineering training, and verified completion certificates.</p>
+    </div>
+
+    <!-- Quick Summary Pill Strip -->
+    <section class="pill-strip">
+      <span class="pill-item">
+        Total Experiences <span class="pill-count">2</span>
+      </span>
+      <span class="pill-item">
+        Industrial Internship <span class="pill-count">HiKOKI Power Tools</span>
+      </span>
+      <span class="pill-item">
+        Industrial Training <span class="pill-count">Rinex Technologies (Grade A+)</span>
+      </span>
+    </section>
+
+    <!-- Internship 1: HiKOKI Power Tools -->
+    <article class="card" style="border-top: 3px solid var(--blue);">
+      <div class="intern-header">
+        <div>
+          <h2>Computer Hardware &amp; Software Engineering Internship</h2>
+          <p class="intern-company">HiKOKI Power Tools</p>
+        </div>
+        <div class="intern-badges">
+          <span class="tag tag-blue">Industrial Internship</span>
+          <span class="tag tag-grey">Hardware &amp; Quality Testing</span>
+        </div>
+      </div>
+
+      <p class="meta">Focus: Power-Tool Manufacturing, Electrical/Electronic Components, Testing &amp; Quality Inspection</p>
+
+      <div class="section-mini-label">Key Responsibilities &amp; Learnings</div>
+      <ul>
+        <li>Completed an industrial internship at HiKOKI Power Tools, gaining practical exposure to power-tool manufacturing, assembly processes, and electrical/electronic components.</li>
+        <li>Developed hands-on understanding of tool testing, troubleshooting, and production workflows in an industrial environment.</li>
+        <li>Observed and practiced workplace safety standards, quality inspection, and systematic problem-solving across quality-control processes.</li>
+      </ul>
+
+      <div class="intern-divider"></div>
+
+      <div class="section-mini-label">Skills &amp; Exposure</div>
+      <div class="tags" style="margin-top: 0;">
+        <span class="tag tag-blue">Hardware Testing</span>
+        <span class="tag tag-violet">Troubleshooting</span>
+        <span class="tag tag-green">Electrical Components</span>
+        <span class="tag tag-yellow">Quality Inspection</span>
+        <span class="tag tag-grey">Production Workflows</span>
+      </div>
+
+      <div class="btn-group">
+        <button type="button" class="btn btn-primary" onclick="openCert('HiKOKI Power Tools — Internship Certificate', 'assets/pdfs/internship-hikoki.pdf')">
+          Preview Certificate
+        </button>
+        <a href="assets/pdfs/internship-hikoki.pdf" target="_blank" class="btn btn-outline">
+          Open PDF in New Tab
+        </a>
+      </div>
+    </article>
+
+    <!-- Internship 2: Rinex Technologies -->
+    <article class="card" style="border-top: 3px solid var(--green);">
+      <div class="intern-header">
+        <div>
+          <h2>IoT &amp; Robotics Industrial Training</h2>
+          <p class="intern-company">Rinex Technologies</p>
+        </div>
+        <div class="intern-badges">
+          <span class="tag tag-green">Grade A+</span>
+          <span class="tag tag-violet">IoT &amp; Embedded Systems</span>
+        </div>
+      </div>
+
+      <p class="meta">Focus: Microcontroller Prototyping, Sensor Interfacing &amp; IoT Application Development</p>
+
+      <div class="section-mini-label">Key Responsibilities &amp; Learnings</div>
+      <ul>
+        <li>Successfully completed Industrial Training with <strong>Grade A+</strong> at Rinex Technologies in IoT and Robotics.</li>
+        <li>Gained practical, hands-on knowledge of Arduino and ESP32 microcontrollers along with multi-sensor interfacing.</li>
+        <li>Built foundational embedded systems workflows and end-to-end IoT application prototypes.</li>
+      </ul>
+
+      <div class="intern-divider"></div>
+
+      <div class="section-mini-label">Skills &amp; Exposure</div>
+      <div class="tags" style="margin-top: 0;">
+        <span class="tag tag-green">ESP32</span>
+        <span class="tag tag-green">Arduino</span>
+        <span class="tag tag-violet">Sensor Interfacing</span>
+        <span class="tag tag-blue">Embedded Systems</span>
+        <span class="tag tag-pink">IoT Applications</span>
+      </div>
+
+      <div class="btn-group">
+        <button type="button" class="btn btn-primary" onclick="openCert('Rinex Technologies — Industrial Training Certificate', 'assets/pdfs/internship-rinex.pdf')">
+          Preview Certificate
+        </button>
+        <a href="assets/pdfs/internship-rinex.pdf" target="_blank" class="btn btn-outline">
+          Open PDF in New Tab
+        </a>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Certificate PDF Viewer Modal -->
+  <div class="cert-modal" id="certModal">
+    <div class="cert-modal-box" role="dialog" aria-modal="true">
+      <div class="cert-modal-header">
+        <h3 id="certModalTitle">Certificate Preview</h3>
+        <button type="button" class="cert-close" id="certClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="cert-modal-body">
+        <iframe id="certFrame" class="cert-frame" src=""></iframe>
+        <div class="btn-group">
+          <a id="certOpenTab" href="#" target="_blank" class="btn btn-primary">Open Full PDF</a>
+          <button type="button" class="btn btn-outline" id="certCloseBtn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Kiran Y N | Electrical &amp; Electronics Engineering Portfolio
+  </footer>
+
+  <script>
+    const certModal = document.getElementById("certModal");
+    const certModalTitle = document.getElementById("certModalTitle");
+    const certFrame = document.getElementById("certFrame");
+    const certOpenTab = document.getElementById("certOpenTab");
+
+    function openCert(title, pdfPath) {
+      certModalTitle.textContent = title;
+      certFrame.src = pdfPath;
+      certOpenTab.href = pdfPath;
+      certModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCert() {
+      certModal.classList.remove("open");
+      certFrame.src = "";
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("certClose").addEventListener("click", closeCert);
+    document.getElementById("certCloseBtn").addEventListener("click", closeCert);
+    certModal.addEventListener("click", (e) => {
+      if (e.target === certModal) closeCert();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && certModal.classList.contains("open")) closeCert();
+    });
+  </script>
+
+</body>
+</html>

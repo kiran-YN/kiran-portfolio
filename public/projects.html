@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Kiran Y N</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Filter Bar */
+    .filter-btn {
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .filter-btn.active-filter {
+      background: var(--violet);
+      color: #ffffff;
+      border-color: var(--violet);
+    }
+    .filter-btn.active-filter .pill-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* Compact Simple Project Cards Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+    .mini-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .mini-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+    .mini-card.hidden {
+      display: none;
+    }
+    .mini-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .project-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+    .mini-card h2 {
+      font-size: 17px;
+      line-height: 1.35;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+    .mini-summary {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+    .mini-footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--grey-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .view-btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* Project Details Modal (Opens when "View Project" is clicked) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(2px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 900px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+    .modal-header {
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      z-index: 10;
+    }
+    .modal-header h2 {
+      font-size: 19px;
+      color: var(--text-main);
+      margin: 4px 0 0;
+    }
+    .modal-close {
+      background: var(--grey-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 20px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .modal-close:hover {
+      background: var(--pink-soft);
+      color: var(--pink);
+      border-color: var(--pink);
+    }
+    .modal-body {
+      padding: 22px 24px;
+    }
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .zoom-hint {
+      font-size: 11.5px;
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--blue);
+    }
+
+    /* Sliding Image Gallery inside Modal */
+    .slider {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 20px;
+    }
+    .slider-track {
+      display: flex;
+      transition: transform 0.35s ease;
+    }
+    .slide {
+      min-width: 100%;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-alt);
+    }
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: zoom-in;
+    }
+    .slider-btn {
+      position: absolute;
+      top: 46%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      z-index: 5;
+    }
+    .slider-btn:hover {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+    .slider-btn.prev { left: 12px; }
+    .slider-btn.next { right: 12px; }
+
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .slider-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .slider-dot.active {
+      background: var(--violet);
+      width: 22px;
+      border-radius: 99px;
+    }
+
+    /* Block Diagram & Technical Stack Side-by-Side */
+    .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .visual-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .visual-frame {
+      height: 210px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .visual-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+      cursor: zoom-in;
+    }
+
+    /* Details List Card inside Modal */
+    .details-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .details-box ul {
+      margin-left: 18px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    .details-box ul li {
+      margin-bottom: 6px;
+    }
+
+    /* Placeholder until image file is added */
+    .img-placeholder {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      color: var(--text-muted);
+      font-size: 13px;
+      width: 100%;
+      height: 100%;
+    }
+    .img-placeholder code {
+      margin-top: 6px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: var(--violet);
+      font-size: 12px;
+    }
+
+    /* Fullscreen Zoom Lightbox (Appears above Modal) */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.9);
+      z-index: 1100;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lightbox img {
+      max-width: 92%;
+      max-height: 82vh;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+    }
+    .lightbox-caption {
+      color: #e2e8f0;
+      font-size: 14px;
+      margin-top: 12px;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      background: #ffffff;
+      color: var(--text-main);
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      .slide { height: 220px; }
+      .modal-body { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav>
+    <a href="index.html" class="logo">
+      <span class="logo-badge">KY</span>
+      <span>Kiran Y N</span>
+    </a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="internships.html">Internships</a></li>
+      <li><a href="achievements.html">Achievements</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="resume.html">Resume</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+
+    <div class="page-header">
+      <h1>Engineering &amp; Software Projects</h1>
+      <p>Select any project to view its photo gallery, block diagram, technical stack, and PDF report.</p>
+    </div>
+
+    <!-- Category Filter Strip -->
+    <section class="pill-strip" aria-label="Filter projects by domain">
+      <button type="button" class="pill-item filter-btn active-filter" data-filter="all">
+        All Projects <span class="pill-count">9</span>
+      </button>
+      <button type="button" class="pill-item filter-btn" data-filter="iot">
+        IoT &amp; Embedded <span class="pill-count">4</span>
+      </button>
+      <button type="button" class="pill-item filter-btn" data-filter="power">
+        Power, Solar &amp; EV <span class="pill-count">2</span>
+      </button>
+      <button type="button" class="pill-item filter-btn" data-filter="ai">
+        AI &amp; Web Platforms <span class="pill-count">3</span>
+      </button>
+    </section>
+
+    <!-- Compact Simple Cards Container (Populated by Script Below) -->
+    <section class="projects-grid" id="projectsGrid"></section>
+
+  </main>
+
+  <!-- Project Details Modal (Opens when "View Project" is clicked) -->
+  <div class="modal-overlay" id="projectModal">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <span id="modalTag" class="tag"></span>
+          <h2 id="modalTitle"></h2>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- 1. Sliding Project Photo Gallery -->
+        <div class="section-label">
+          <span>Project Photos</span>
+          <span class="zoom-hint">Click any image to zoom</span>
+        </div>
+        <div class="slider" id="modalSlider">
+          <div class="slider-track" id="sliderTrack"></div>
+          <button type="button" class="slider-btn prev" id="prevSlide" aria-label="Previous">&#10094;</button>
+          <button type="button" class="slider-btn next" id="nextSlide" aria-label="Next">&#10095;</button>
+          <div class="slider-dots" id="sliderDots"></div>
+        </div>
+
+        <!-- 2. Block Diagram & Technical Stack (Image) -->
+        <div class="visual-grid">
+          <div class="visual-box">
+            <div class="section-label">
+              <span>Block Diagram</span>
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <div class="visual-frame" id="blockDiagramBox"></div>
+          </div>
+
+          <div class="visual-box">
+            <div class="section-label">
+              <span>Technical Stack</span>
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <div class="visual-frame" id="techStackBox"></div>
+          </div>
+        </div>
+
+        <!-- 3. Project Details -->
+        <div class="details-box">
+          <div class="section-label" style="margin-bottom: 10px;">
+            <span>Project Highlights</span>
+          </div>
+          <ul id="modalBullets"></ul>
+        </div>
+
+        <!-- 4. Report PDF Action -->
+        <div class="btn-group" style="margin-top: 0;">
+          <a id="modalPdfBtn" href="#" target="_blank" class="btn btn-primary">View Project Report (PDF)</a>
+          <button type="button" class="btn btn-outline" id="modalCloseBtn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Image Zoom Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close Zoom">&times;</button>
+    <img id="lightboxImg" src="" alt="Zoomed image" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <footer>
+    &copy; 2026 Kiran Y N | Electrical &amp; Electronics Engineering Portfolio
+  </footer>
+
+  <script>
+    // =====================================================
+    // PROJECT DATA (Add more image filenames inside slides[])
+    // =====================================================
+    const projects = [
+      {
+        id: 1,
+        title: "Smart IoT-Based Water Tanker Monitoring & Anti-Spillage System",
+        category: "iot",
+        domain: "IoT & Automation",
+        tagClass: "tag-green",
+        accent: "var(--green)",
+        summary: "Automated IoT tanker monitoring and valve control system conserving up to 50 liters of water per trip.",
+        bullets: [
+          "Developed an IoT-enabled real-time monitoring and automation system to reduce water wastage from sloshing, leakage, overfilling, and manual handling.",
+          "Integrated pressure, accelerometer, ultrasonic, and flow sensors for continuous data acquisition and system validation.",
+          "Implemented automated control of lids, solenoid valves, and pumps, conserving up to 50 liters per trip.",
+          "Enabled ESP32 Wi-Fi/GSM connectivity for real-time status monitoring and automated alerts."
+        ],
+        slides: [
+          "assets/images/project1-1.jpg",
+          "assets/images/project1-2.jpg",
+          "assets/images/project1-3.jpg"
+        ],
+        blockDiagram: "assets/images/project1-block.png",
+        techStack: "assets/images/project1-tech.png",
+        reportPdf: "assets/pdfs/project1.pdf"
+      },
+      {
+        id: 2,
+        title: "Smart GPS Virtual Fencing & Monitoring System for Cattle",
+        category: "iot",
+        domain: "IoT & Embedded",
+        tagClass: "tag-green",
+        accent: "var(--green)",
+        summary: "ESP32 and GPS virtual boundary collar with automated breach alerts, health sensing, and solar power.",
+        bullets: [
+          "Developed a GPS-based virtual fencing system using ESP32 to define and monitor designated grazing boundaries.",
+          "Implemented automated boundary-breach detection, alert generation, and buzzer activation when cattle cross the virtual fence.",
+          "Designed health and safety monitoring using sensors and camera-based detection for abnormal activity and threats.",
+          "Designed a solar-powered wearable collar for sustainable operation with GSM/LoRa and AI expansion scope."
+        ],
+        slides: [
+          "assets/images/project2-1.jpg",
+          "assets/images/project2-2.jpg",
+          "assets/images/project2-3.jpg"
+        ],
+        blockDiagram: "assets/images/project2-block.png",
+        techStack: "assets/images/project2-tech.png",
+        reportPdf: "assets/pdfs/project2.pdf"
+      },
+      {
+        id: 3,
+        title: "Integrated Solar Optimizer & Bidirectional Smart Energy Meter",
+        category: "power",
+        domain: "Renewable Energy",
+        tagClass: "tag-yellow",
+        accent: "var(--yellow)",
+        summary: "MPPT solar optimization paired with a bidirectional IoT smart meter for net billing and load control.",
+        bullets: [
+          "Combined panel-level MPPT solar optimization and solar tracking to minimize shading and mismatch losses.",
+          "Integrated voltage/current sensing and calibration for real-time solar generation, energy usage, and automated net billing.",
+          "Designed smart load scheduling and remote appliance control with readiness for EV charging and battery storage."
+        ],
+        slides: [
+          "assets/images/project3-1.jpg",
+          "assets/images/project3-2.jpg",
+          "assets/images/project3-3.jpg"
+        ],
+        blockDiagram: "assets/images/project3-block.png",
+        techStack: "assets/images/project3-tech.png",
+        reportPdf: "assets/pdfs/project3.pdf"
+      },
+      {
+        id: 4,
+        title: "AI Karshaka — AI & IoT-Based Smart Agriculture Platform",
+        category: "ai",
+        domain: "AI & Smart Agri",
+        tagClass: "tag-pink",
+        accent: "var(--pink)",
+        summary: "Smart farming platform combining AI crop disease detection, NPK/moisture sensing, and automated irrigation.",
+        bullets: [
+          "Developed a farmer-focused AI and IoT platform integrating real-time field data, automation, and crop management.",
+          "Implemented AI-based image analysis for crop disease detection and personalized treatment recommendations.",
+          "Integrated NPK, moisture, pH, temperature, and humidity sensors with automated irrigation, weather alerts, and market price prediction."
+        ],
+        slides: [
+          "assets/images/project4-1.jpg",
+          "assets/images/project4-2.jpg",
+          "assets/images/project4-3.jpg"
+        ],
+        blockDiagram: "assets/images/project4-block.png",
+        techStack: "assets/images/project4-tech.png",
+        reportPdf: "assets/pdfs/project4.pdf"
+      },
+      {
+        id: 5,
+        title: "Embedded Battery Management System (BMS) for Electric Vehicles",
+        category: "power",
+        domain: "Electric Vehicles",
+        tagClass: "tag-yellow",
+        accent: "var(--yellow)",
+        summary: "Real-time EV battery safety system featuring ADC sensing, thermal protection, and active cell balancing.",
+        bullets: [
+          "Enhanced EV battery pack safety and lifespan through real-time monitoring and protection of critical battery parameters.",
+          "Utilized ADC-based sensing, thermal protection, active cell balancing, and hardware validation techniques."
+        ],
+        slides: [
+          "assets/images/project5-1.jpg",
+          "assets/images/project5-2.jpg",
+          "assets/images/project5-3.jpg"
+        ],
+        blockDiagram: "assets/images/project5-block.png",
+        techStack: "assets/images/project5-tech.png",
+        reportPdf: "assets/pdfs/project5.pdf"
+      },
+      {
+        id: 6,
+        title: "IoT SafeStore — Smart Intrusion Detection & Mist Security",
+        category: "iot",
+        domain: "Security & IoT",
+        tagClass: "tag-violet",
+        accent: "var(--violet)",
+        summary: "Real-time theft detection system with automated door locking, harmless fog deployment, and instant alerts.",
+        bullets: [
+          "Built an IoT-based smart store security system that detects unauthorized intrusion in real time.",
+          "Automatically locks safety doors, releases harmless obscuring mist, and alerts the owner and authorities."
+        ],
+        slides: [
+          "assets/images/project6-1.jpg",
+          "assets/images/project6-2.jpg",
+          "assets/images/project6-3.jpg"
+        ],
+        blockDiagram: "assets/images/project6-block.png",
+        techStack: "assets/images/project6-tech.png",
+        reportPdf: "assets/pdfs/project6.pdf"
+      },
+      {
+        id: 7,
+        title: "Battery-Less Sensors (RF & Vibration Energy Harvesting)",
+        category: "iot",
+        domain: "Low-Power Hardware",
+        tagClass: "tag-violet",
+        accent: "var(--violet)",
+        summary: "Self-powered wireless sensor nodes using RF/vibration harvesting and supercapacitor storage.",
+        bullets: [
+          "Developed battery-less sensor nodes using RF and vibration energy harvesting for infrastructure monitoring.",
+          "Integrated ultra-low-power sensing, energy management, and supercapacitor storage for maintenance-free wireless operation."
+        ],
+        slides: [
+          "assets/images/project7-1.jpg",
+          "assets/images/project7-2.jpg",
+          "assets/images/project7-3.jpg"
+        ],
+        blockDiagram: "assets/images/project7-block.png",
+        techStack: "assets/images/project7-tech.png",
+        reportPdf: "assets/pdfs/project7.pdf"
+      },
+      {
+        id: 8,
+        title: "BRAVY — Mental Healthcare AI Chatbot",
+        category: "ai",
+        domain: "AI & Software",
+        tagClass: "tag-pink",
+        accent: "var(--pink)",
+        summary: "Empathetic 24/7 AI conversational assistant designed to support stress management and well-being.",
+        bullets: [
+          "Built an empathetic 24/7 mental healthcare AI chatbot offering personalized support to manage stress and anxiety and promote emotional well-being."
+        ],
+        slides: [
+          "assets/images/project8-1.jpg",
+          "assets/images/project8-2.jpg",
+          "assets/images/project8-3.jpg"
+        ],
+        blockDiagram: "assets/images/project8-block.png",
+        techStack: "assets/images/project8-tech.png",
+        reportPdf: "assets/pdfs/project8.pdf"
+      },
+      {
+        id: 9,
+        title: "LifeCompass — Student Guidance & Career Platform",
+        category: "ai",
+        domain: "Web Application",
+        tagClass: "tag-blue",
+        accent: "var(--blue)",
+        summary: "Student-focused web platform offering personalized academic guidance, career insights, and goal tracking.",
+        bullets: [
+          "Created a student-friendly web platform guiding learners with personalized support, career insights, and goal-oriented motivation."
+        ],
+        slides: [
+          "assets/images/project9-1.jpg",
+          "assets/images/project9-2.jpg",
+          "assets/images/project9-3.jpg"
+        ],
+        blockDiagram: "assets/images/project9-block.png",
+        techStack: "assets/images/project9-tech.png",
+        reportPdf: "assets/pdfs/project9.pdf"
+      }
+    ];
+
+    // =====================================================
+    // 1. RENDER COMPACT PROJECT CARDS
+    // =====================================================
+    const grid = document.getElementById("projectsGrid");
+
+    projects.forEach((p) => {
+      const card = document.createElement("article");
+      card.className = "mini-card";
+      card.dataset.category = p.category;
+      card.style.borderTop = `3px solid ${p.accent}`;
+      card.innerHTML = `
+        <div>
+          <div class="mini-top">
+            <span class="project-num">PROJECT 0${p.id}</span>
+            <span class="tag ${p.tagClass}">${p.domain}</span>
+          </div>
+          <h2>${p.title}</h2>
+          <p class="mini-summary">${p.summary}</p>
+        </div>
+        <div class="mini-footer">
+          <button type="button" class="btn btn-outline view-btn" onclick="openProject(${p.id})">
+            View Project &rarr;
+          </button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    // =====================================================
+    // 2. CATEGORY FILTERING
+    // =====================================================
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active-filter"));
+        btn.classList.add("active-filter");
+        const cat = btn.dataset.filter;
+        document.querySelectorAll(".mini-card").forEach((card) => {
+          card.classList.toggle("hidden", cat !== "all" && card.dataset.category !== cat);
+        });
+      });
+    });
+
+    // =====================================================
+    // 3. MODAL + SLIDER + CLICK-TO-ZOOM LOGIC
+    // =====================================================
+    const modal = document.getElementById("projectModal");
+    const modalTag = document.getElementById("modalTag");
+    const modalTitle = document.getElementById("modalTitle");
+    const sliderTrack = document.getElementById("sliderTrack");
+    const sliderDots = document.getElementById("sliderDots");
+    const blockBox = document.getElementById("blockDiagramBox");
+    const techBox = document.getElementById("techStackBox");
+    const modalBullets = document.getElementById("modalBullets");
+    const modalPdfBtn = document.getElementById("modalPdfBtn");
+
+    let currentSlide = 0;
+    let totalSlides = 0;
+
+    function handleImgError(img) {
+      img.style.display = "none";
+      const ph = img.nextElementSibling;
+      if (ph) ph.style.display = "flex";
+    }
+
+    function openProject(id) {
+      const p = projects.find((item) => item.id === id);
+      if (!p) return;
+
+      modalTag.className = `tag ${p.tagClass}`;
+      modalTag.textContent = p.domain;
+      modalTitle.textContent = p.title;
+
+      // Build Slides
+      sliderTrack.innerHTML = "";
+      sliderDots.innerHTML = "";
+      totalSlides = p.slides.length;
+      currentSlide = 0;
+
+      p.slides.forEach((src, i) => {
+        const slideDiv = document.createElement("div");
+        slideDiv.className = "slide";
+        slideDiv.innerHTML = `
+          <img src="${src}" alt="${p.title} - Photo ${i + 1}" onclick="openZoom('${src}', '${p.title} — Photo ${i + 1}')" onerror="handleImgError(this)" />
+          <div class="img-placeholder">Project ${p.id} — Photo ${i + 1}<code>${src}</code></div>
+        `;
+        sliderTrack.appendChild(slideDiv);
+
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "slider-dot" + (i === 0 ? " active" : "");
+        dot.addEventListener("click", () => goToSlide(i));
+        sliderDots.appendChild(dot);
+      });
+      goToSlide(0);
+
+      // Block Diagram & Tech Stack Images
+      blockBox.innerHTML = `
+        <img src="${p.blockDiagram}" alt="Block Diagram" onclick="openZoom('${p.blockDiagram}', '${p.title} — Block Diagram')" onerror="handleImgError(this)" />
+        <div class="img-placeholder">Block Diagram<code>${p.blockDiagram}</code></div>
+      `;
+      techBox.innerHTML = `
+        <img src="${p.techStack}" alt="Technical Stack" onclick="openZoom('${p.techStack}', '${p.title} — Technical Stack')" onerror="handleImgError(this)" />
+        <div class="img-placeholder">Technical Stack Image<code>${p.techStack}</code></div>
+      `;
+
+      // Bullet Points & PDF Link
+      modalBullets.innerHTML = p.bullets.map((b) => `<li>${b}</li>`).join("");
+      modalPdfBtn.href = p.reportPdf;
+
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function goToSlide(index) {
+      currentSlide = (index + totalSlides) % totalSlides;
+      sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+      sliderDots.querySelectorAll(".slider-dot").forEach((d, i) => {
+        d.classList.toggle("active", i === currentSlide);
+      });
+    }
+
+    document.getElementById("prevSlide").addEventListener("click", () => goToSlide(currentSlide - 1));
+    document.getElementById("nextSlide").addEventListener("click", () => goToSlide(currentSlide + 1));
+
+    function closeModal() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // =====================================================
+    // 4. FULLSCREEN IMAGE ZOOM LIGHTBOX
+    // =====================================================
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+
+    function openZoom(src, caption) {
+      lightboxImg.src = src;
+      lightboxCaption.textContent = caption;
+      lightbox.classList.add("open");
+    }
+
+    function closeZoom() {
+      lightbox.classList.remove("open");
+    }
+
+    document.getElementById("lightboxClose").addEventListener("click", closeZoom);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeZoom();
+    });
+
+    // Escape key closes Zoom first, then Project Modal
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (lightbox.classList.contains("open")) closeZoom();
+        else if (modal.classList.contains("open")) closeModal();
+      }
+    });
+  </script>
+
+</body>
+</html>

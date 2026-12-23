@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Kiran Y N</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      flex-wrap: wrap;
+    }
+
+    .contact-item-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .contact-item-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .contact-item-value:hover {
+      color: var(--blue);
+    }
+
+    .copy-btn {
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .social-section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .form-status {
+      display: none;
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .form-status.success {
+      display: block;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid #a7f3d0;
+    }
+
+    .form-status.error {
+      display: block;
+      background: var(--pink-soft);
+      color: var(--pink);
+      border: 1px solid #fbcfe8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav>
+    <a href="index.html" class="logo">
+      <span class="logo-badge">KY</span>
+      <span>Kiran Y N</span>
+    </a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="internships.html">Internships</a></li>
+      <li><a href="achievements.html">Achievements</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="resume.html">Resume</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+
+    <div class="page-header">
+      <h1>Contact Me</h1>
+      <p>Reach out for campus placements, engineering internships, or technical collaborations.</p>
+    </div>
+
+    <!-- Quick Availability Pill Strip -->
+    <section class="pill-strip">
+      <span class="pill-item">
+        Location <span class="pill-count">Tumkur, Karnataka</span>
+      </span>
+      <span class="pill-item">
+        Status <span class="pill-count">Open for Placements &amp; Internships</span>
+      </span>
+      <span class="pill-item">
+        Domains <span class="pill-count">Embedded &bull; IoT &bull; VLSI &bull; Software</span>
+      </span>
+    </section>
+
+    <div class="grid-2">
+
+      <!-- Left Card: Direct Contact Details & Social Profiles -->
+      <section class="card" style="border-top: 3px solid var(--blue);">
+        <h2>Direct Contact Details</h2>
+        <p class="meta">Feel free to email, call, or connect via LinkedIn and GitHub.</p>
+
+        <div class="contact-list">
+          <div class="contact-item">
+            <div>
+              <span class="contact-item-label">Gmail</span>
+              <a href="mailto:kiranyn.1si24ee025@gmail.com" class="contact-item-value" id="emailText">
+                kiranyn.1si24ee025@gmail.com
+              </a>
+            </div>
+            <button type="button" class="copy-btn" onclick="copyText('kiranyn.1si24ee025@gmail.com', this)">
+              Copy
+            </button>
+          </div>
+
+          <div class="contact-item">
+            <div>
+              <span class="contact-item-label">Phone</span>
+              <a href="tel:+919740838829" class="contact-item-value">
+                +91 97408 38829
+              </a>
+            </div>
+            <button type="button" class="copy-btn" onclick="copyText('+919740838829', this)">
+              Copy
+            </button>
+          </div>
+
+          <div class="contact-item">
+            <div>
+              <span class="contact-item-label">Location</span>
+              <span class="contact-item-value">Siddaganga Institute of Technology, Tumkur, Karnataka</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-section-title">Professional Profiles</div>
+        <div class="btn-group" style="margin-top: 0;">
+          <!-- Replace the LinkedIn URL below with your exact profile link -->
+          <a href="https://www.linkedin.com/in/your-linkedin-username" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            LinkedIn
+          </a>
+          <a href="https://github.com/kiran-yn" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            GitHub
+          </a>
+          <a href="mailto:kiranyn.1si24ee025@gmail.com" class="btn btn-green">
+            Send Email
+          </a>
+        </div>
+      </section>
+
+      <!-- Right Card: Message Form (Ready for Firebase Integration in Next Step) -->
+      <section class="card" style="border-top: 3px solid var(--violet);">
+        <h2>Send a Message</h2>
+        <p class="meta">Leave your details and message below—I will respond promptly.</p>
+
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="senderName">Full Name</label>
+            <input type="text" id="senderName" required placeholder="Your Name / Recruiter Name" />
+          </div>
+
+          <div class="form-group">
+            <label for="senderEmail">Email Address</label>
+            <input type="email" id="senderEmail" required placeholder="name@company.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="senderSubject">Subject</label>
+            <input type="text" id="senderSubject" required placeholder="Placement Opportunity / Internship / Inquiry" />
+          </div>
+
+          <div class="form-group">
+            <label for="senderMessage">Message</label>
+            <textarea id="senderMessage" rows="4" required placeholder="Write your message here..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="submitBtn">Send Message</button>
+          <div id="formStatus" class="form-status" role="status"></div>
+        </form>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer>
+    &copy; 2026 Kiran Y N | Electrical &amp; Electronics Engineering Portfolio
+  </footer>
+
+  <!-- Regular script so inline Copy buttons keep working -->
+  <script>
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => {
+          btn.textContent = original;
+        }, 1800);
+      });
+    }
+  </script>
+
+  <!-- Firebase SDK (v13.5.1) — Analytics + Realtime Database Contact Form -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+    import {
+      getDatabase,
+      ref,
+      push,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDK-swkjOptAw0afpodIxuGPePKT3RIhh8",
+      authDomain: "kiran-yn-portfolio.firebaseapp.com",
+      databaseURL: "https://kiran-yn-portfolio-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "kiran-yn-portfolio",
+      storageBucket: "kiran-yn-portfolio.firebasestorage.app",
+      messagingSenderId: "864336552733",
+      appId: "1:864336552733:web:efa3b666d9cde292bdf7f4",
+      measurementId: "G-RJDG3DVF6L"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const db = getDatabase(app);
+
+    const contactForm = document.getElementById("contactForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const formStatus = document.getElementById("formStatus");
+
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+      formStatus.className = "form-status";
+      formStatus.textContent = "";
+
+      const payload = {
+        name: document.getElementById("senderName").value.trim(),
+        email: document.getElementById("senderEmail").value.trim(),
+        subject: document.getElementById("senderSubject").value.trim(),
+        message: document.getElementById("senderMessage").value.trim(),
+        timestamp: serverTimestamp()
+      };
+
+      try {
+        await push(ref(db, "messages"), payload);
+        formStatus.className = "form-status success";
+        formStatus.textContent = "Thank you! Your message has been sent. I will get back to you shortly.";
+        contactForm.reset();
+      } catch (err) {
+        console.error("Firebase write failed:", err);
+        formStatus.className = "form-status error";
+        formStatus.textContent = "Could not send message right now. Please email me directly instead.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Message";
+      }
+    });
+  </script>
+
+</body>
+</html>

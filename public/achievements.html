@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Achievements | Kiran Y N</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Interactive Category Filter Pills */
+    .filter-btn {
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .filter-btn.active-filter {
+      background: var(--violet);
+      color: #ffffff;
+      border-color: var(--violet);
+    }
+    .filter-btn.active-filter .pill-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* Section Visibility */
+    .ach-section.hidden {
+      display: none;
+    }
+
+    /* Highlight Summary Cards */
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .highlight-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .highlight-box .num {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .highlight-box .lbl {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Responsive Table Wrapper */
+    .table-wrap {
+      overflow-x: auto;
+    }
+    .action-btn {
+      padding: 5px 12px;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+
+    /* Certifications Card Grid */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .cert-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .cert-item h3 {
+      font-size: 15.5px;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+    .cert-item p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Smart Certificate Preview Modal (Supports both PDF & Images) */
+    .cert-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(2px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .cert-modal.open {
+      display: flex;
+    }
+    .cert-modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 880px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+    .cert-modal-header {
+      padding: 15px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .cert-modal-header h3 {
+      font-size: 16.5px;
+      color: var(--text-main);
+    }
+    .cert-close {
+      background: var(--grey-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .cert-close:hover {
+      background: var(--pink-soft);
+      color: var(--pink);
+      border-color: var(--pink);
+    }
+    .cert-modal-body {
+      padding: 18px 22px 22px;
+      background: var(--bg-cream);
+      overflow-y: auto;
+    }
+    .cert-frame {
+      width: 100%;
+      height: 66vh;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      display: none;
+    }
+    .cert-img {
+      max-width: 100%;
+      max-height: 66vh;
+      display: none;
+      margin: 0 auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .cert-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav>
+    <a href="index.html" class="logo">
+      <span class="logo-badge">KY</span>
+      <span>Kiran Y N</span>
+    </a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="internships.html">Internships</a></li>
+      <li><a href="achievements.html" class="active">Achievements</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="resume.html">Resume</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+
+    <div class="page-header">
+      <h1>Achievements &amp; Certifications</h1>
+      <p>National and international hackathons, technical competitions, awards, and verified certifications.</p>
+    </div>
+
+    <!-- Top Metrics Snapshot -->
+    <section class="highlight-grid">
+      <div class="highlight-box" style="border-top: 3px solid var(--yellow);">
+        <div class="num">1st Prize</div>
+        <div class="lbl">Ambition 2.0 National Hackathon</div>
+      </div>
+      <div class="highlight-box" style="border-top: 3px solid var(--green);">
+        <div class="num">7+</div>
+        <div class="lbl">National &amp; International Hackathons</div>
+      </div>
+      <div class="highlight-box" style="border-top: 3px solid var(--blue);">
+        <div class="num">4</div>
+        <div class="lbl">Technical Competitions &amp; Awards</div>
+      </div>
+      <div class="highlight-box" style="border-top: 3px solid var(--violet);">
+        <div class="num">Verified</div>
+        <div class="lbl">Certificates &amp; Technical Credentials</div>
+      </div>
+    </section>
+
+    <!-- Category Filter Strip -->
+    <section class="pill-strip" aria-label="Filter achievements">
+      <button type="button" class="pill-item filter-btn active-filter" data-filter="all">
+        All <span class="pill-count">4 Sections</span>
+      </button>
+      <button type="button" class="pill-item filter-btn" data-filter="hackathons">
+        Hackathons <span class="pill-count">7</span>
+      </button>
+      <button type="button" class="pill-item filter-btn" data-filter="awards">
+        Awards &amp; Competitions <span class="pill-count">4</span>
+      </button>
+      <button type="button" class="pill-item filter-btn" data-filter="certifications">
+        Certifications <span class="pill-count">3</span>
+      </button>
+    </section>
+
+    <!-- SECTION 1: HACKATHONS -->
+    <section class="card ach-section" data-section="hackathons" style="border-top: 3px solid var(--yellow);">
+      <h2>Hackathons</h2>
+      <p class="meta">National and international hackathon wins and finalist recognitions.</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Recognition</th>
+              <th>Event &amp; Venue</th>
+              <th>Level</th>
+              <th>Certificate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag tag-yellow">1st Prize Winner</span></td>
+              <td><strong>Ambition 2.0 National Hackathon</strong> — BIT, Bangalore</td>
+              <td>National</td>
+              <td>
+                <button type="button" class="btn btn-outline action-btn" onclick="openCert('Ambition 2.0 National Hackathon — 1st Prize', 'assets/pdfs/cert-ambition.pdf')">View</button>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-green">2nd Prize Winner</span></td>
+              <td><strong>TechnoCognition '25 Hackathon</strong> — DSU, Bangalore</td>
+              <td>International</td>
+              <td>
+                <button type="button" class="btn btn-outline action-btn" onclick="openCert('TechnoCognition 25 — 2nd Prize', 'assets/pdfs/cert-technocognition.pdf')">View</button>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-yellow">1st Prize Winner</span></td>
+              <td><strong>CodeFury 2025</strong> — UVCE, Bangalore</td>
+              <td>State / National</td>
+              <td>
+                <button type="button" class="btn btn-outline action-btn" onclick="openCert('CodeFury 2025 — UVCE Bangalore', 'assets/pdfs/cert-codefury.pdf')">View</button>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-blue">2nd Runner Up</span></td>
+              <td><strong>Electrothon 2025</strong> — BNMIT, Bangalore</td>
+              <td>National</td>
+              <td>
+                <button type="button" class="btn btn-outline action-btn" onclick="openCert('Electrothon 2025 — BNMIT Bangalore', 'assets/pdfs/cert-electrothon.pdf')">View</button>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-violet">Finalist</span></td>
+              <td><strong>Gen AI International Hackathon</strong> — Conducted by Google</td>
+              <td>International</td>
+              <td>
+                <button type="button" class="btn btn-outline action-btn" onclick="openCert('Gen AI International Hackathon — Google', 'assets/pdfs/cert-genai.pdf')">View</button>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-pink">Top 10 Finalist</span></td>
+              <td><strong>MedNext Hackathon 2025</strong> — BMSCE, Bangalore</td>
+              <td>National</td>
+              <td>
+                <button type="button" class="btn btn-outline action-btn" onclick="openCert('MedNext Hackathon 2025 — BMSCE Bangalore', 'assets/pdfs/cert-mednext.pdf')">View</button>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-grey">Top 15 Finalist</span></td>
+              <td><strong>HiDevs Skillothon</strong></td>
+              <td>International</td>
+              <td>
+                <button type="button" class="btn btn-outline action-btn" onclick="openCert('HiDevs Skillothon — Top 15 Finalist', 'assets/pdfs/cert-hidevs.pdf')">View</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2: AWARDS & COMPETITIONS -->
+    <section class="card ach-section" data-section="awards" style="border-top: 3px solid var(--blue);">
+      <h2>Awards &amp; Technical Competitions</h2>
+      <p class="meta">Podium finishes and recognitions in sustainability, pitch, project, and campus competitions.</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Award / Position</th>
+              <th>Competition &amp; Organizer</th>
+              <th>Category</th>
+              <th>Certificate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag tag-green">Top 5 Finalist</span></td>
+              <td><strong>TE Sustainability Cup 2026</strong></td>
+              <td>Sustainability Innovation</td>
+              <td>
+                <button type="button" class="btn btn-outline action-btn" onclick="openCert('TE Sustainability Cup 2026 — Top 5 Finalist', 'assets/pdfs/cert-te-sustainability.pdf')">View</button>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-blue">1st Runner Up</span></td>
+              <td><strong>Pitch-O-Thon, idEEEas 2026</strong></td>
+              <td>Technical Pitching</td>
+              <td>
+                <button type="button" class="btn btn-outline action-btn" onclick="openCert('Pitch-O-Thon, idEEEas 2026 — 1st Runner Up', 'assets/pdfs/cert-ideeeas.pdf')">View</button>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-violet">2nd Runner Up</span></td>
+              <td><strong>Technisium 2025 Hobby Project Competition</strong></td>
+              <td>Hardware Prototype</td>
+              <td>
+                <button type="button" class="btn btn-outline action-btn" onclick="openCert('Technisium 2025 Hobby Project Competition', 'assets/pdfs/cert-technisium.pdf')">View</button>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-pink">Winner</span></td>
+              <td><strong>Open Mic Competition</strong> — Scriptlink, SIT Tumkur</td>
+              <td>Communication &amp; Stage</td>
+              <td>
+                <button type="button" class="btn btn-outline action-btn" onclick="openCert('Open Mic Winner — Scriptlink SIT', 'assets/pdfs/cert-openmic.pdf')">View</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: CERTIFICATIONS -->
+    <section class="card ach-section" data-section="certifications" style="border-top: 3px solid var(--violet);">
+      <h2>Certifications</h2>
+      <p class="meta">Verified technical training and skill credentials. (Duplicate any card below to add more certifications.)</p>
+
+      <div class="cert-grid">
+        <div class="cert-item">
+          <div>
+            <span class="tag tag-green" style="margin-bottom: 10px; display: inline-block;">Grade A+</span>
+            <h3>IoT &amp; Robotics Industrial Training</h3>
+            <p>Issued by Rinex Technologies &bull; Arduino, ESP32, Sensor Interfacing &amp; IoT Systems</p>
+          </div>
+          <div>
+            <button type="button" class="btn btn-outline action-btn" onclick="openCert('IoT & Robotics Industrial Training — Rinex Technologies', 'assets/pdfs/internship-rinex.pdf')">
+              View Certificate
+            </button>
+          </div>
+        </div>
+
+        <div class="cert-item">
+          <div>
+            <span class="tag tag-blue" style="margin-bottom: 10px; display: inline-block;">Industrial</span>
+            <h3>Hardware &amp; Software Engineering Internship</h3>
+            <p>Issued by HiKOKI Power Tools &bull; Testing, Troubleshooting &amp; Quality Inspection</p>
+          </div>
+          <div>
+            <button type="button" class="btn btn-outline action-btn" onclick="openCert('HiKOKI Power Tools — Completion Certificate', 'assets/pdfs/internship-hikoki.pdf')">
+              View Certificate
+            </button>
+          </div>
+        </div>
+
+        <div class="cert-item">
+          <div>
+            <span class="tag tag-violet" style="margin-bottom: 10px; display: inline-block;">Course / Skill</span>
+            <h3>Add Course Certification Here</h3>
+            <p>Issued by Platform / Institute (e.g., MATLAB, Python, VLSI, Embedded C)</p>
+          </div>
+          <div>
+            <button type="button" class="btn btn-outline action-btn" onclick="openCert('Course Certification', 'assets/pdfs/cert-course1.pdf')">
+              View Certificate
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Smart Certificate Viewer Modal (Handles both PDF and JPG/PNG) -->
+  <div class="cert-modal" id="certModal">
+    <div class="cert-modal-box" role="dialog" aria-modal="true">
+      <div class="cert-modal-header">
+        <h3 id="certModalTitle">Certificate</h3>
+        <button type="button" class="cert-close" id="certClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="cert-modal-body">
+        <iframe id="certFrame" class="cert-frame" src=""></iframe>
+        <img id="certImg" class="cert-img" src="" alt="Certificate Preview" />
+        <p class="cert-note" id="certFilePath"></p>
+        <div class="btn-group">
+          <a id="certOpenTab" href="#" target="_blank" class="btn btn-primary">Open Full File</a>
+          <button type="button" class="btn btn-outline" id="certCloseBtn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Kiran Y N | Electrical &amp; Electronics Engineering Portfolio
+  </footer>
+
+  <script>
+    // 1. Category Filter Buttons
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const sections = document.querySelectorAll(".ach-section");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active-filter"));
+        btn.classList.add("active-filter");
+
+        const target = btn.dataset.filter;
+        sections.forEach((sec) => {
+          sec.classList.toggle("hidden", target !== "all" && sec.dataset.section !== target);
+        });
+      });
+    });
+
+    // 2. Smart Certificate Modal (Auto-detects PDF vs Image)
+    const certModal = document.getElementById("certModal");
+    const certModalTitle = document.getElementById("certModalTitle");
+    const certFrame = document.getElementById("certFrame");
+    const certImg = document.getElementById("certImg");
+    const certOpenTab = document.getElementById("certOpenTab");
+    const certFilePath = document.getElementById("certFilePath");
+
+    function openCert(title, filePath) {
+      certModalTitle.textContent = title;
+      certOpenTab.href = filePath;
+      certFilePath.textContent = "File location: public/" + filePath;
+
+      if (filePath.toLowerCase().endsWith(".pdf")) {
+        certImg.style.display = "none";
+        certImg.src = "";
+        certFrame.style.display = "block";
+        certFrame.src = filePath;
+      } else {
+        certFrame.style.display = "none";
+        certFrame.src = "";
+        certImg.style.display = "block";
+        certImg.src = filePath;
+      }
+
+      certModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCert() {
+      certModal.classList.remove("open");
+      certFrame.src = "";
+      certImg.src = "";
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("certClose").addEventListener("click", closeCert);
+    document.getElementById("certCloseBtn").addEventListener("click", closeCert);
+    certModal.addEventListener("click", (e) => {
+      if (e.target === certModal) closeCert();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && certModal.classList.contains("open")) closeCert();
+    });
+  </script>
+
+</body>
+</html>

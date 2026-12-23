@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume &amp; CV | Kiran Y N</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Resume / CV Toggle Switch Bar */
+    .doc-switcher {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 6px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .switch-btn {
+      padding: 9px 24px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .switch-btn:hover {
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .switch-btn.active {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    /* Viewer Card Header */
+    .resume-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .resume-toolbar h2 {
+      margin-bottom: 2px;
+    }
+
+    .resume-toolbar .meta {
+      margin-bottom: 0;
+    }
+
+    .resume-toolbar .btn-group {
+      margin-top: 0;
+    }
+
+    .pdf-note {
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pdf-note a {
+      color: var(--blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .pdf-note a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .pdf-frame {
+        height: 480px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav>
+    <a href="index.html" class="logo">
+      <span class="logo-badge">KY</span>
+      <span>Kiran Y N</span>
+    </a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="internships.html">Internships</a></li>
+      <li><a href="achievements.html">Achievements</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="resume.html" class="active">Resume</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+
+    <div class="page-header">
+      <h1>Resume &amp; CV</h1>
+      <p>Switch between my Placement Resume and full Curriculum Vitae below.</p>
+    </div>
+
+    <!-- Only Two Main Switch Buttons: Resume (Default) & CV -->
+    <div class="doc-switcher" role="tablist" aria-label="Document Switcher">
+      <button type="button" class="switch-btn active" id="btnResume" onclick="switchDoc('resume')">
+        Resume
+      </button>
+      <button type="button" class="switch-btn" id="btnCv" onclick="switchDoc('cv')">
+        CV
+      </button>
+    </div>
+
+    <!-- Single Shared Document Viewer Card -->
+    <section class="card" id="docCard" style="border-top: 3px solid var(--blue);">
+      <div class="resume-toolbar">
+        <div>
+          <h2 id="docTitle">Kiran Y N — Placement Resume</h2>
+          <p class="meta" id="docSubtitle">Concise placement resume in PDF format.</p>
+        </div>
+        <div class="btn-group">
+          <a id="downloadBtn" href="assets/pdfs/resume.pdf" download="Kiran_Y_N_Resume.pdf" class="btn btn-primary">
+            Download Resume
+          </a>
+          <a id="openTabBtn" href="assets/pdfs/resume.pdf" target="_blank" class="btn btn-outline">
+            Open in New Tab
+          </a>
+        </div>
+      </div>
+
+      <!-- Inline PDF Viewer (Defaults to Resume, switches to CV on click) -->
+      <iframe
+        id="docFrame"
+        src="assets/pdfs/resume.pdf#view=FitH"
+        class="pdf-frame"
+        title="Kiran Y N Document Viewer">
+      </iframe>
+
+      <!-- Fallback for Mobile Browsers -->
+      <div class="pdf-note">
+        <span>Viewing on a phone or browser where the PDF preview does not load?</span>
+        <a id="fallbackLink" href="assets/pdfs/resume.pdf" download="Kiran_Y_N_Resume.pdf">
+          Tap here to download directly &rarr;
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; 2026 Kiran Y N | Electrical &amp; Electronics Engineering Portfolio
+  </footer>
+
+  <script>
+    const documents = {
+      resume: {
+        title: "Kiran Y N — Placement Resume",
+        subtitle: "Concise placement resume in PDF format.",
+        file: "assets/pdfs/resume.pdf",
+        downloadName: "Kiran_Y_N_Resume.pdf",
+        downloadLabel: "Download Resume",
+        accent: "var(--blue)"
+      },
+      cv: {
+        title: "Kiran Y N — Curriculum Vitae (CV)",
+        subtitle: "Detailed academic, project, and achievement CV in PDF format.",
+        file: "assets/pdfs/cv.pdf",
+        downloadName: "Kiran_Y_N_CV.pdf",
+        downloadLabel: "Download CV",
+        accent: "var(--violet)"
+      }
+    };
+
+    const btnResume = document.getElementById("btnResume");
+    const btnCv = document.getElementById("btnCv");
+    const docCard = document.getElementById("docCard");
+    const docTitle = document.getElementById("docTitle");
+    const docSubtitle = document.getElementById("docSubtitle");
+    const docFrame = document.getElementById("docFrame");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const openTabBtn = document.getElementById("openTabBtn");
+    const fallbackLink = document.getElementById("fallbackLink");
+
+    function switchDoc(type) {
+      const doc = documents[type];
+      if (!doc) return;
+
+      btnResume.classList.toggle("active", type === "resume");
+      btnCv.classList.toggle("active", type === "cv");
+
+      docCard.style.borderTopColor = doc.accent;
+      docTitle.textContent = doc.title;
+      docSubtitle.textContent = doc.subtitle;
+      docFrame.src = doc.file + "#view=FitH";
+
+      downloadBtn.href = doc.file;
+      downloadBtn.setAttribute("download", doc.downloadName);
+      downloadBtn.textContent = doc.downloadLabel;
+
+      openTabBtn.href = doc.file;
+      fallbackLink.href = doc.file;
+      fallbackLink.setAttribute("download", doc.downloadName);
+    }
+  </script>
+
+</body>
+</html>

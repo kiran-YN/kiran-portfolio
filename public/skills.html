@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills | Kiran Y N</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Interactive Category Filter Pills */
+    .filter-btn {
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .filter-btn.active-filter {
+      background: var(--violet);
+      color: #ffffff;
+      border-color: var(--violet);
+    }
+    .filter-btn.active-filter .pill-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* Skills Card Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .skill-card {
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .skill-card.hidden {
+      display: none;
+    }
+    .skill-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .skill-card-header h2 {
+      margin-bottom: 0;
+      font-size: 18px;
+    }
+    .skill-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .skill-divider {
+      height: 1px;
+      background: var(--grey-soft);
+      margin: 16px 0 12px;
+    }
+    .skill-focus {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .skill-focus strong {
+      color: var(--text-main);
+    }
+
+    /* Formal Competency Overview Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav>
+    <a href="index.html" class="logo">
+      <span class="logo-badge">KY</span>
+      <span>Kiran Y N</span>
+    </a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="internships.html">Internships</a></li>
+      <li><a href="achievements.html">Achievements</a></li>
+      <li><a href="skills.html" class="active">Skills</a></li>
+      <li><a href="resume.html">Resume</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+
+    <div class="page-header">
+      <h1>Technical &amp; Engineering Skills</h1>
+      <p>Structured overview of programming languages, web technologies, IoT, embedded hardware, and simulation tools.</p>
+    </div>
+
+    <!-- Interactive Category Filter Strip -->
+    <section class="pill-strip" aria-label="Filter skills by category">
+      <button type="button" class="pill-item filter-btn active-filter" data-filter="all">
+        All Skills <span class="pill-count">6</span>
+      </button>
+      <button type="button" class="pill-item filter-btn" data-filter="programming">
+        Programming <span class="pill-count">6</span>
+      </button>
+      <button type="button" class="pill-item filter-btn" data-filter="web">
+        Web Development <span class="pill-count">5</span>
+      </button>
+      <button type="button" class="pill-item filter-btn" data-filter="iot">
+        IoT <span class="pill-count">6</span>
+      </button>
+      <button type="button" class="pill-item filter-btn" data-filter="embedded">
+        Embedded Systems <span class="pill-count">6</span>
+      </button>
+      <button type="button" class="pill-item filter-btn" data-filter="tools">
+        Tools &amp; Software <span class="pill-count">9</span>
+      </button>
+      <button type="button" class="pill-item filter-btn" data-filter="domains">
+        Core Domains <span class="pill-count">7</span>
+      </button>
+    </section>
+
+    <!-- Main Skill Category Cards -->
+    <section class="skills-grid">
+
+      <!-- 1. Programming (Blue Accent) -->
+      <article class="card skill-card" data-category="programming" style="border-top: 3px solid var(--blue);">
+        <div>
+          <div class="skill-card-header">
+            <h2>Programming</h2>
+            <span class="tag tag-blue">Languages</span>
+          </div>
+          <p class="skill-desc">Core languages for embedded firmware, digital design, automation, and software problem-solving.</p>
+          <div class="tags">
+            <span class="tag tag-blue">C</span>
+            <span class="tag tag-blue">C++</span>
+            <span class="tag tag-blue">Embedded C</span>
+            <span class="tag tag-blue">Python</span>
+            <span class="tag tag-blue">Object-Oriented Programming (OOP)</span>
+            <span class="tag tag-blue">Verilog HDL</span>
+          </div>
+        </div>
+        <div>
+          <div class="skill-divider"></div>
+          <p class="skill-focus"><strong>Applied in:</strong> ESP32 firmware, VLSI logic design, software testing &amp; debugging.</p>
+        </div>
+      </article>
+
+      <!-- 2. Web Development (Pinkish Accent) -->
+      <article class="card skill-card" data-category="web" style="border-top: 3px solid var(--pink);">
+        <div>
+          <div class="skill-card-header">
+            <h2>Web Development</h2>
+            <span class="tag tag-pink">Frontend &amp; Cloud</span>
+          </div>
+          <p class="skill-desc">Building clean web interfaces, interactive IoT dashboards, and cloud-hosted applications.</p>
+          <div class="tags">
+            <span class="tag tag-pink">HTML5</span>
+            <span class="tag tag-pink">CSS3</span>
+            <span class="tag tag-pink">JavaScript</span>
+            <span class="tag tag-pink">Firebase Hosting</span>
+            <span class="tag tag-pink">Firebase Realtime Database</span>
+          </div>
+        </div>
+        <div>
+          <div class="skill-divider"></div>
+          <p class="skill-focus"><strong>Applied in:</strong> Real-time IoT dashboards, AI Karshaka, LifeCompass, and this portfolio.</p>
+        </div>
+      </article>
+
+      <!-- 3. IoT (Green Accent) -->
+      <article class="card skill-card" data-category="iot" style="border-top: 3px solid var(--green);">
+        <div>
+          <div class="skill-card-header">
+            <h2>Internet of Things (IoT)</h2>
+            <span class="tag tag-green">Connected Hardware</span>
+          </div>
+          <p class="skill-desc">End-to-end connected prototypes integrating sensors, wireless communication, and automated alerts.</p>
+          <div class="tags">
+            <span class="tag tag-green">ESP32</span>
+            <span class="tag tag-green">Arduino</span>
+            <span class="tag tag-green">Sensor Interfacing</span>
+            <span class="tag tag-green">Wi-Fi / GSM / GPS</span>
+            <span class="tag tag-green">Arduino Cloud</span>
+            <span class="tag tag-green">Real-Time Data Acquisition</span>
+          </div>
+        </div>
+        <div>
+          <div class="skill-divider"></div>
+          <p class="skill-focus"><strong>Applied in:</strong> Smart Water Tanker, GPS Virtual Fencing, Smart Energy Meter, IoT SafeStore.</p>
+        </div>
+      </article>
+
+      <!-- 4. Embedded Systems (Violet Accent) -->
+      <article class="card skill-card" data-category="embedded" style="border-top: 3px solid var(--violet);">
+        <div>
+          <div class="skill-card-header">
+            <h2>Embedded Systems</h2>
+            <span class="tag tag-violet">Hardware &amp; VLSI</span>
+          </div>
+          <p class="skill-desc">Low-level peripheral communication, hardware debugging, validation, and digital electronics.</p>
+          <div class="tags">
+            <span class="tag tag-violet">ADC</span>
+            <span class="tag tag-violet">UART</span>
+            <span class="tag tag-violet">I2C</span>
+            <span class="tag tag-violet">Hardware Debugging</span>
+            <span class="tag tag-violet">System Validation</span>
+            <span class="tag tag-violet">VLSI &amp; Digital Logic</span>
+          </div>
+        </div>
+        <div>
+          <div class="skill-divider"></div>
+          <p class="skill-focus"><strong>Applied in:</strong> EV Battery Management System (BMS), sensor calibration, automated valve/relay control.</p>
+        </div>
+      </article>
+
+      <!-- 5. Tools & Software (Grey Accent) -->
+      <article class="card skill-card" data-category="tools" style="border-top: 3px solid var(--text-muted);">
+        <div>
+          <div class="skill-card-header">
+            <h2>Tools &amp; Software</h2>
+            <span class="tag tag-grey">Engineering Suite</span>
+          </div>
+          <p class="skill-desc">Simulation, circuit analysis, version control, and professional technical documentation tools.</p>
+          <div class="tags">
+            <span class="tag tag-grey">MATLAB</span>
+            <span class="tag tag-grey">Simulink</span>
+            <span class="tag tag-grey">LaTeX (Overleaf)</span>
+            <span class="tag tag-grey">LTspice</span>
+            <span class="tag tag-grey">Keil</span>
+            <span class="tag tag-grey">Git &amp; GitHub</span>
+            <span class="tag tag-grey">CI/CD Concepts</span>
+            <span class="tag tag-grey">VS Code</span>
+            <span class="tag tag-grey">MS Excel / Office</span>
+          </div>
+        </div>
+        <div>
+          <div class="skill-divider"></div>
+          <p class="skill-focus"><strong>Applied in:</strong> Power electronics modeling, circuit simulation, version control, and project reports.</p>
+        </div>
+      </article>
+
+      <!-- 6. Core Engineering Domains (Yellow Accent) -->
+      <article class="card skill-card" data-category="domains" style="border-top: 3px solid var(--yellow);">
+        <div>
+          <div class="skill-card-header">
+            <h2>Core EEE Domains</h2>
+            <span class="tag tag-yellow">Specializations</span>
+          </div>
+          <p class="skill-desc">Foundational electrical and electronics engineering subjects supported by project implementation.</p>
+          <div class="tags">
+            <span class="tag tag-yellow">Power Systems</span>
+            <span class="tag tag-yellow">Power Electronics</span>
+            <span class="tag tag-yellow">Analog &amp; Digital Electronics</span>
+            <span class="tag tag-yellow">Renewable Energy Systems</span>
+            <span class="tag tag-yellow">Electric Vehicles (EV)</span>
+            <span class="tag tag-yellow">Control &amp; Automation</span>
+            <span class="tag tag-yellow">Software Testing</span>
+          </div>
+        </div>
+        <div>
+          <div class="skill-divider"></div>
+          <p class="skill-focus"><strong>Applied in:</strong> Solar MPPT optimizer, bidirectional energy meter, and EV BMS prototypes.</p>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Professional & Workplace Skills Table (Formal Reference Style) -->
+    <section class="card">
+      <h2>Professional &amp; Workplace Competencies</h2>
+      <p class="meta">Core engineering mindset, documentation discipline, and team leadership skills.</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Competency Area</th>
+              <th>Key Skills</th>
+              <th>Demonstrated Through</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag tag-blue">Engineering Analysis</span></td>
+              <td>Hardware Debugging, Problem Solving, Analytical Thinking</td>
+              <td>Hardware prototype testing, system validation, and industrial troubleshooting</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-violet">Leadership &amp; Teamwork</span></td>
+              <td>Leadership, Team Collaboration, Project Planning</td>
+              <td>Student President (IIC, SIT), IoT Head (IEEE), and national hackathon teams</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-green">Communication</span></td>
+              <td>Technical Communication, LaTeX Documentation, Event Anchoring</td>
+              <td>Technical reports, competition pitches (Pitch-O-Thon), and campus technical events</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; 2026 Kiran Y N | Electrical &amp; Electronics Engineering Portfolio
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const skillCards = document.querySelectorAll(".skill-card");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active-filter"));
+        btn.classList.add("active-filter");
+
+        const category = btn.dataset.filter;
+        skillCards.forEach((card) => {
+          card.classList.toggle("hidden", category !== "all" && card.dataset.category !== category);
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
