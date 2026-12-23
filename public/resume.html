@@ -6,54 +6,99 @@
   <title>Resume &amp; CV | Kiran Y N</title>
   <link rel="stylesheet" href="style.css" />
   <style>
-    .doc-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    .toggle-group {
+    /* Resume / CV Toggle Switch Bar */
+    .doc-switcher {
       display: inline-flex;
-      gap: 6px;
-      background: var(--surface-alt, #f1f5f9);
-      padding: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      border: 1px solid var(--border, #e2e8f0);
+      padding: 4px;
+      gap: 6px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
     }
-    .toggle-btn {
-      padding: 8px 18px;
+
+    .switch-btn {
+      padding: 9px 24px;
       border: none;
       border-radius: 7px;
       background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
       font-weight: 600;
-      font-size: 13.5px;
-      color: var(--text-muted, #475569);
-      cursor: pointer;
       font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
-    .toggle-btn.active {
-      background: var(--blue, #2563eb);
-      color: #fff;
+
+    .switch-btn:hover {
+      color: var(--blue);
+      background: var(--blue-soft);
     }
-    .viewer-frame {
-      width: 100%;
-      height: 76vh;
-      min-height: 520px;
-      border: 1px solid var(--border, #e2e8f0);
-      border-radius: 12px;
-      background: #f8fafc;
+
+    .switch-btn.active {
+      background: var(--blue);
+      color: #ffffff;
     }
-    .viewer-note {
-      margin-top: 10px;
+
+    /* Viewer Card Header */
+    .resume-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .resume-toolbar h2 {
+      margin-bottom: 2px;
+    }
+
+    .resume-toolbar .meta {
+      margin-bottom: 0;
+    }
+
+    .resume-toolbar .btn-group {
+      margin-top: 0;
+    }
+
+    .pdf-note {
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
       font-size: 13px;
-      color: var(--text-muted, #64748b);
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pdf-note a {
+      color: var(--blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .pdf-note a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .pdf-frame {
+        height: 480px;
+      }
     }
   </style>
 </head>
 <body>
 
+  <!-- Top Navigation Bar -->
   <nav>
     <a href="index.html" class="logo">
       <span class="logo-badge">KY</span>
@@ -72,98 +117,113 @@
   </nav>
 
   <main class="container">
+
     <div class="page-header">
-      <h1>Resume &amp; Curriculum Vitae</h1>
-      <p>Switch between my concise Resume and detailed CV below.</p>
+      <h1>Resume &amp; CV</h1>
+      <p>Switch between my Placement Resume and full Curriculum Vitae below.</p>
     </div>
 
-    <section class="card">
-      <div class="doc-controls">
-        <div class="toggle-group">
-          <button id="btnResume" class="toggle-btn active" type="button">Resume</button>
-          <button id="btnCv" class="toggle-btn" type="button">Detailed CV</button>
+    <!-- Only Two Main Switch Buttons: Resume (Default) & CV -->
+    <div class="doc-switcher" role="tablist" aria-label="Document Switcher">
+      <button type="button" class="switch-btn active" id="btnResume" onclick="switchDoc('resume')">
+        Resume
+      </button>
+      <button type="button" class="switch-btn" id="btnCv" onclick="switchDoc('cv')">
+        CV
+      </button>
+    </div>
+
+    <!-- Single Shared Document Viewer Card -->
+    <section class="card" id="docCard" style="border-top: 3px solid var(--blue);">
+      <div class="resume-toolbar">
+        <div>
+          <h2 id="docTitle">Kiran Y N — Placement Resume</h2>
+          <p class="meta" id="docSubtitle">Concise placement resume in PDF format.</p>
         </div>
-        <div class="btn-group" style="margin-top:0;">
-          <a id="openTabLink" href="assets/pdfs/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Open in New Tab ↗</a>
-          <a id="downloadLink" href="assets/pdfs/resume.pdf" download class="btn btn-primary">Download PDF</a>
+        <div class="btn-group">
+          <a id="downloadBtn" href="assets/pdfs/resume.pdf" download="Kiran_Y_N_Resume.pdf" class="btn btn-primary">
+            Download Resume
+          </a>
+          <a id="openTabBtn" href="assets/pdfs/resume.pdf" target="_blank" class="btn btn-outline">
+            Open in New Tab
+          </a>
         </div>
       </div>
 
-      <iframe id="pdfFrame" class="viewer-frame" title="Resume PDF Viewer" src="assets/pdfs/resume.pdf"></iframe>
-      <p class="viewer-note">If the PDF preview does not display inside your phone browser, tap <strong>Open in New Tab</strong> or <strong>Download PDF</strong> above.</p>
+      <!-- Inline PDF Viewer (Defaults to Resume, switches to CV on click) -->
+      <iframe
+        id="docFrame"
+        src="assets/pdfs/resume.pdf#view=FitH"
+        class="pdf-frame"
+        title="Kiran Y N Document Viewer">
+      </iframe>
+
+      <!-- Fallback for Mobile Browsers -->
+      <div class="pdf-note">
+        <span>Viewing on a phone or browser where the PDF preview does not load?</span>
+        <a id="fallbackLink" href="assets/pdfs/resume.pdf" download="Kiran_Y_N_Resume.pdf">
+          Tap here to download directly &rarr;
+        </a>
+      </div>
     </section>
+
   </main>
 
   <footer>
     &copy; 2026 Kiran Y N | Electrical &amp; Electronics Engineering Portfolio
   </footer>
 
-  <script type="module" src="theme-loader.js"></script>
-  <script type="module">
-    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-    import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyDK-swkjOptAw0afpodIxuGPePKT3RIhh8",
-      authDomain: "kiran-yn-portfolio.firebaseapp.com",
-      databaseURL: "https://kiran-yn-portfolio-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "kiran-yn-portfolio",
-      storageBucket: "kiran-yn-portfolio.firebasestorage.app",
-      messagingSenderId: "864336552733",
-      appId: "1:864336552733:web:efa3b666d9cde292bdf7f4",
-      measurementId: "G-RJDG3DVF6L"
+  <script>
+    const documents = {
+      resume: {
+        title: "Kiran Y N — Placement Resume",
+        subtitle: "Concise placement resume in PDF format.",
+        file: "assets/pdfs/resume.pdf",
+        downloadName: "Kiran_Y_N_Resume.pdf",
+        downloadLabel: "Download Resume",
+        accent: "var(--blue)"
+      },
+      cv: {
+        title: "Kiran Y N — Curriculum Vitae (CV)",
+        subtitle: "Detailed academic, project, and achievement CV in PDF format.",
+        file: "assets/pdfs/cv.pdf",
+        downloadName: "Kiran_Y_N_CV.pdf",
+        downloadLabel: "Download CV",
+        accent: "var(--violet)"
+      }
     };
 
-    const docs = {
-      resume: "assets/pdfs/resume.pdf",
-      cv: "assets/pdfs/cv.pdf"
-    };
+    const btnResume = document.getElementById("btnResume");
+    const btnCv = document.getElementById("btnCv");
+    const docCard = document.getElementById("docCard");
+    const docTitle = document.getElementById("docTitle");
+    const docSubtitle = document.getElementById("docSubtitle");
+    const docFrame = document.getElementById("docFrame");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const openTabBtn = document.getElementById("openTabBtn");
+    const fallbackLink = document.getElementById("fallbackLink");
 
-    function convertDrivePdf(url = "") {
-      const m1 = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-      const m2 = url.match(/drive\.google\.com\/(?:open|uc)\?[^#]*id=([a-zA-Z0-9_-]+)/);
-      const id = m1?.[1] || m2?.[1] || "";
-      if (id) {
-        return {
-          preview: `https://drive.google.com/file/d/${id}/preview`,
-          download: `https://drive.google.com/uc?export=download&id=${id}`,
-          open: `https://drive.google.com/file/d/${id}/view`
-        };
-      }
-      return { preview: url, download: url, open: url };
+    function switchDoc(type) {
+      const doc = documents[type];
+      if (!doc) return;
+
+      btnResume.classList.toggle("active", type === "resume");
+      btnCv.classList.toggle("active", type === "cv");
+
+      docCard.style.borderTopColor = doc.accent;
+      docTitle.textContent = doc.title;
+      docSubtitle.textContent = doc.subtitle;
+      docFrame.src = doc.file + "#view=FitH";
+
+      downloadBtn.href = doc.file;
+      downloadBtn.setAttribute("download", doc.downloadName);
+      downloadBtn.textContent = doc.downloadLabel;
+
+      openTabBtn.href = doc.file;
+      fallbackLink.href = doc.file;
+      fallbackLink.setAttribute("download", doc.downloadName);
     }
-
-    function showDoc(type) {
-      document.getElementById("btnResume").classList.toggle("active", type === "resume");
-      document.getElementById("btnCv").classList.toggle("active", type === "cv");
-      const urls = convertDrivePdf(docs[type]);
-      document.getElementById("pdfFrame").src = urls.preview;
-      document.getElementById("openTabLink").href = urls.open;
-      document.getElementById("downloadLink").href = urls.download;
-    }
-
-    document.getElementById("btnResume").addEventListener("click", () => showDoc("resume"));
-    document.getElementById("btnCv").addEventListener("click", () => showDoc("cv"));
-
-    async function init() {
-      try {
-        const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-        const db = getDatabase(app);
-        const snap = await get(ref(db, "portfolio/resumes"));
-        if (snap.exists()) {
-          const data = snap.val();
-          const items = Array.isArray(data.items) ? data.items : Object.values(data.items || {});
-          const activeRes = items.find((x) => x.id === data.activeResumeId);
-          const activeCv = items.find((x) => x.id === data.activeCvId);
-          if (activeRes?.url) docs.resume = activeRes.url;
-          if (activeCv?.url) docs.cv = activeCv.url;
-        }
-      } catch (err) {
-        console.warn("Using default PDF paths:", err.message);
-      }
-      showDoc("resume");
-    }
-    init();
   </script>
+
 </body>
 </html>
