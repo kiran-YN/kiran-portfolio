@@ -90,12 +90,6 @@
       border: 1px solid #a7f3d0;
     }
 
-    .form-status.success a {
-      color: inherit;
-      font-weight: 700;
-      text-decoration: underline;
-    }
-
     .form-status.error {
       display: block;
       background: var(--pink-soft);
@@ -193,13 +187,13 @@
           <a href="https://github.com/kiran-yn" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
             GitHub
           </a>
-          <a href="https://wa.me/919740838829" target="_blank" rel="noopener noreferrer" class="btn btn-green">
-            WhatsApp
+          <a href="mailto:kiranyn.1si24ee025@gmail.com" class="btn btn-green">
+            Send Email
           </a>
         </div>
       </section>
 
-      <!-- Right Card: Message Form (Firebase + Gmail + WhatsApp) -->
+      <!-- Right Card: Message Form (Firebase + Gmail + Silent WhatsApp Backend) -->
       <section class="card" style="border-top: 3px solid var(--violet);">
         <h2>Send a Message</h2>
         <p class="meta">Leave your details and message below—I will respond promptly.</p>
@@ -263,7 +257,7 @@
     }
   </script>
 
-  <!-- Firebase SDK (v13.5.1) — Realtime Database + Gmail (Web3Forms) + WhatsApp -->
+  <!-- Firebase SDK (v13.5.1) — Realtime Database + Gmail (Web3Forms) + Silent WhatsApp Backend -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
@@ -286,7 +280,7 @@
     };
 
     const WEB3FORMS_ACCESS_KEY = "70f2a526-b082-4b71-9eaa-286eaa115710";
-    const WHATSAPP_NUMBER = "919740838829";
+    const WHATSAPP_BACKEND_URL = "https://script.google.com/macros/s/AKfycbxJCrrbbekhrWl4jNfre0B-bgDm9Cv05juihqleg3lToA-Z4gcmJtYblh25Tgx_uia3Yg/exec";
 
     const app = initializeApp(firebaseConfig);
     const analytics = getAnalytics(app);
@@ -312,17 +306,10 @@
         timestamp: serverTimestamp()
       };
 
-      const waMessage =
-        `Hello Kiran, I sent a message via your portfolio.\n\n` +
-        `Name: ${payload.name}\n` +
-        `Mobile: ${payload.phone}\n` +
-        `Email: ${payload.email}\n` +
-        `Subject: ${payload.subject}\n` +
-        `Message: ${payload.message}`;
-      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
-
+      // 1. Save to Firebase Realtime Database
       const firebaseTask = push(ref(db, "messages"), payload);
 
+      // 2. Send email alert to Gmail via Web3Forms
       const emailTask = fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
@@ -345,27 +332,36 @@
           return data;
         });
 
-      const [fbResult, emailResult] = await Promise.allSettled([firebaseTask, emailTask]);
+      // 3. Send silently in the background to your "Placement" WhatsApp group
+      const whatsappTask = fetch(WHATSAPP_BACKEND_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({
+          name: payload.name,
+          email: payload.email,
+          phone: payload.phone,
+          subject: payload.subject,
+          message: payload.message
+        })
+      });
+
+      const [fbResult, emailResult] = await Promise.allSettled([
+        firebaseTask,
+        emailTask,
+        whatsappTask
+      ]);
 
       if (fbResult.status === "fulfilled" || emailResult.status === "fulfilled") {
         formStatus.className = "form-status success";
         formStatus.textContent =
-          "Thank you! Your message has been sent. You can also continue on WhatsApp: ";
-
-        const waLink = document.createElement("a");
-        waLink.href = waUrl;
-        waLink.target = "_blank";
-        waLink.rel = "noopener noreferrer";
-        waLink.textContent = "Open WhatsApp";
-        formStatus.appendChild(waLink);
-
+          "Thank you! Your message has been sent. I will get back to you shortly.";
         contactForm.reset();
-        window.open(waUrl, "_blank", "noopener,noreferrer");
       } else {
         console.error("Submission failed:", fbResult.reason, emailResult.reason);
         formStatus.className = "form-status error";
         formStatus.textContent =
-          "Could not send message right now. Please email or WhatsApp me directly.";
+          "Could not send message right now. Please email me directly instead.";
       }
 
       submitBtn.disabled = false;
