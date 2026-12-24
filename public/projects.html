@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects | Kiran Y N</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
   <link rel="stylesheet" href="style.css" />
   <style>
     /* Filter Bar */
@@ -176,7 +177,7 @@
     }
     .slide {
       min-width: 100%;
-      height: 320px;
+      height: 360px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -185,7 +186,7 @@
     .slide img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       cursor: zoom-in;
     }
     .slider-btn {
@@ -251,7 +252,8 @@
       padding: 14px;
     }
     .visual-frame {
-      height: 210px;
+      position: relative;
+      height: 230px;
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -266,6 +268,38 @@
       object-fit: contain;
       padding: 6px;
       cursor: zoom-in;
+    }
+    .visual-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .visual-nav-btn {
+      background: var(--grey-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .visual-nav-btn:hover {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+    .visual-nav-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      min-width: 38px;
+      text-align: center;
     }
 
     /* Details List Card inside Modal */
@@ -360,7 +394,7 @@
   <!-- Top Navigation Bar -->
   <nav>
     <a href="index.html" class="logo">
-      <span class="logo-badge">KY</span>
+      <img src="assets/images/logo.png" alt="Kiran Y N Logo" class="logo-img" />
       <span>Kiran Y N</span>
     </a>
     <ul>
@@ -435,6 +469,7 @@
               <span class="zoom-hint">Click to zoom</span>
             </div>
             <div class="visual-frame" id="blockDiagramBox"></div>
+            <div class="visual-nav" id="blockDiagramNav" style="display: none;"></div>
           </div>
 
           <div class="visual-box">
@@ -496,10 +531,17 @@
         slides: [
           "assets/images/project1-1.jpg",
           "assets/images/project1-2.jpg",
-          "assets/images/project1-3.jpg"
+          "assets/images/project1-3.jpg",
+          "assets/images/project1-4.jpg",
+          "assets/images/project1-5.jpg",
+          "assets/images/project1-6.jpg",
+          "assets/images/project1-7.jpg"
         ],
-        blockDiagram: "assets/images/project1-block.png",
-        techStack: "assets/images/project1-tech.png",
+        blockDiagrams: [
+          "assets/images/project1-block1.jpg",
+          "assets/images/project1-block2.jpg"
+        ],
+        techStack: "assets/images/project1-tech.jpg",
         reportPdf: "assets/pdfs/project1.pdf"
       },
       {
@@ -511,18 +553,26 @@
         accent: "var(--green)",
         summary: "ESP32 and GPS virtual boundary collar with automated breach alerts, health sensing, and solar power.",
         bullets: [
-          "Developed a GPS-based virtual fencing system using ESP32 to define and monitor designated grazing boundaries.",
-          "Implemented automated boundary-breach detection, alert generation, and buzzer activation when cattle cross the virtual fence.",
-          "Designed health and safety monitoring using sensors and camera-based detection for abnormal activity and threats.",
-          "Designed a solar-powered wearable collar for sustainable operation with GSM/LoRa and AI expansion scope."
+          "<strong>GPS-Based Tracking:</strong> Uses GPS technology to continuously monitor the cow's geographical location.",
+          "<strong>Virtual Boundary Creation:</strong> Enables farmers to define flexible grazing areas digitally without installing physical fences.",
+          "<strong>IoT-Based Monitoring:</strong> Uses ESP32 and wireless communication to process location data and provide mobile-based monitoring.",
+          "<strong>Automated Boundary Detection:</strong> Compares GPS coordinates with predefined boundaries to identify when a cow moves outside the permitted area.",
+          "<strong>Intelligent Alert System:</strong> Activates a buzzer and sends location-based notifications to the farmer during boundary violations.",
+          "<strong>Expandable Smart Monitoring:</strong> Supports future integration of AI-based wildlife detection, cow activity monitoring, and solar-powered operation."
         ],
         slides: [
           "assets/images/project2-1.jpg",
           "assets/images/project2-2.jpg",
-          "assets/images/project2-3.jpg"
+          "assets/images/project2-3.jpg",
+          "assets/images/project2-4.jpg",
+          "assets/images/project2-5.jpg"
         ],
-        blockDiagram: "assets/images/project2-block.png",
-        techStack: "assets/images/project2-tech.png",
+        blockDiagrams: [
+          "assets/images/project2-block1.jpg",
+          "assets/images/project2-block2.png",
+          "assets/images/project2-block3.jpg"
+        ],
+        techStack: "assets/images/project2-tech.jpg",
         reportPdf: "assets/pdfs/project2.pdf"
       },
       {
@@ -534,17 +584,25 @@
         accent: "var(--yellow)",
         summary: "MPPT solar optimization paired with a bidirectional IoT smart meter for net billing and load control.",
         bullets: [
-          "Combined panel-level MPPT solar optimization and solar tracking to minimize shading and mismatch losses.",
-          "Integrated voltage/current sensing and calibration for real-time solar generation, energy usage, and automated net billing.",
-          "Designed smart load scheduling and remote appliance control with readiness for EV charging and battery storage."
+          "Developed an ESP32-based smart energy monitoring system to measure and track electrical parameters, including voltage, current, power, and energy consumption.",
+          "Implemented bidirectional energy measurement to monitor electricity imported from the grid and exported from renewable sources, enabling net energy and billing calculations.",
+          "Integrated solar PV monitoring and automated solar tracking using Arduino Uno, LDR sensors, and a servo motor to improve solar energy utilization.",
+          "Established IoT-based real-time monitoring using Wi-Fi, MQTT, and the Ubidots cloud platform to visualize energy data and monitor system performance remotely.",
+          "Implemented relay-based smart load control with remote ON/OFF switching, combining embedded systems, sensor interfacing, renewable energy integration, and IoT automation."
         ],
         slides: [
           "assets/images/project3-1.jpg",
           "assets/images/project3-2.jpg",
-          "assets/images/project3-3.jpg"
+          "assets/images/project3-3.jpg",
+          "assets/images/project3-4.jpg",
+          "assets/images/project3-5.jpg",
+          "assets/images/project3-6.jpg"
         ],
-        blockDiagram: "assets/images/project3-block.png",
-        techStack: "assets/images/project3-tech.png",
+        blockDiagrams: [
+          "assets/images/project3-block1.jpg",
+          "assets/images/project3-block2.jpg"
+        ],
+        techStack: "assets/images/project3-tech.jpg",
         reportPdf: "assets/pdfs/project3.pdf"
       },
       {
@@ -571,15 +629,19 @@
       },
       {
         id: 5,
-        title: "Embedded Battery Management System (BMS) for Electric Vehicles",
+        title: "Design and Implementation of Multilevel Inverter Using SHE-PWM",
         category: "power",
-        domain: "Electric Vehicles",
+        domain: "PCB & Power Systems",
         tagClass: "tag-yellow",
         accent: "var(--yellow)",
-        summary: "Real-time EV battery safety system featuring ADC sensing, thermal protection, and active cell balancing.",
+        summary: "Developed a single-phase H-bridge inverter using SHE-PWM, focusing on power circuit design, MOSFET integration, isolated gate-driver interfacing, and hardware implementation to improve power quality and reduce harmonic distortion.",
         bullets: [
-          "Enhanced EV battery pack safety and lifespan through real-time monitoring and protection of critical battery parameters.",
-          "Utilized ADC-based sensing, thermal protection, active cell balancing, and hardware validation techniques."
+          "Designed and developed an H-Bridge inverter hardware architecture integrating power and control circuits.",
+          "Worked on circuit design and component interfacing using IRFB4110 MOSFETs, TLP250 isolated gate drivers and Arduino Uno R3.",
+          "Implemented gate-driver circuitry with isolated power supplies, decoupling capacitors, gate resistors and pull-down resistors.",
+          "Developed embedded switching control using Arduino GPIO, direct port manipulation and microsecond-level timing.",
+          "Integrated hardware modules with 4 &micro;s dead-time protection and validated switching waveforms using an oscilloscope.",
+          "Performed MATLAB/Simulink modelling, PSO-based switching-angle optimization and FFT-based harmonic analysis."
         ],
         slides: [
           "assets/images/project5-1.jpg",
@@ -599,16 +661,24 @@
         accent: "var(--violet)",
         summary: "Real-time theft detection system with automated door locking, harmless fog deployment, and instant alerts.",
         bullets: [
-          "Built an IoT-based smart store security system that detects unauthorized intrusion in real time.",
-          "Automatically locks safety doors, releases harmless obscuring mist, and alerts the owner and authorities."
+          "<strong>Embedded Systems &amp; IoT:</strong> Developed an ESP32- and Arduino-based security system integrating sensors, actuators and wireless communication for real-time intrusion monitoring.",
+          "<strong>Multi-Sensor Intrusion Detection:</strong> Integrated PIR, IR, ultrasonic and door sensors to detect unauthorized entry and suspicious activities during day and night.",
+          "<strong>Automated Mist-Based Security:</strong> Designed an automated mist deployment mechanism using relay modules, solenoid valves and a fog generator, integrated with motorized door locking and vacuum-based fog extraction.",
+          "<strong>AI-Based Surveillance:</strong> Incorporated camera-based monitoring for movement analysis, suspicious activity detection and image capture to support intelligent theft detection.",
+          "<strong>Real-Time Emergency Communication:</strong> Integrated GSM, GPS and Wi-Fi technologies to send intrusion alerts, location details and emergency notifications to shop owners and nearby authorities."
         ],
         slides: [
           "assets/images/project6-1.jpg",
           "assets/images/project6-2.jpg",
-          "assets/images/project6-3.jpg"
+          "assets/images/project6-3.jpg",
+          "assets/images/project6-4.jpg"
         ],
-        blockDiagram: "assets/images/project6-block.png",
-        techStack: "assets/images/project6-tech.png",
+        blockDiagrams: [
+          "assets/images/project6-block1.jpg",
+          "assets/images/project6-block2.jpg",
+          "assets/images/project6-block3.jpg"
+        ],
+        techStack: "assets/images/project6-tech.jpg",
         reportPdf: "assets/pdfs/project6.pdf"
       },
       {
@@ -726,12 +796,41 @@
     const sliderTrack = document.getElementById("sliderTrack");
     const sliderDots = document.getElementById("sliderDots");
     const blockBox = document.getElementById("blockDiagramBox");
+    const blockNav = document.getElementById("blockDiagramNav");
     const techBox = document.getElementById("techStackBox");
     const modalBullets = document.getElementById("modalBullets");
     const modalPdfBtn = document.getElementById("modalPdfBtn");
 
     let currentSlide = 0;
     let totalSlides = 0;
+    let currentBlockDiagrams = [];
+    let currentBlockIndex = 0;
+    let currentProjectRef = null;
+
+    function renderBlockDiagram(index) {
+      if (!currentBlockDiagrams.length || !currentProjectRef) return;
+      currentBlockIndex = (index + currentBlockDiagrams.length) % currentBlockDiagrams.length;
+      const src = currentBlockDiagrams[currentBlockIndex];
+      const suffix = currentBlockDiagrams.length > 1 ? ` ${currentBlockIndex + 1}` : "";
+      const safeTitle = currentProjectRef.title.replace(/'/g, "\\'");
+
+      blockBox.innerHTML = `
+        <img src="${src}" alt="Block Diagram${suffix}" onclick="openZoom('${src}', '${safeTitle} — Block Diagram${suffix}')" onerror="handleImgError(this)" />
+        <div class="img-placeholder">Block Diagram${suffix}<code>${src}</code></div>
+      `;
+
+      if (currentBlockDiagrams.length > 1) {
+        blockNav.style.display = "flex";
+        blockNav.innerHTML = `
+          <button type="button" class="visual-nav-btn" aria-label="Previous block diagram" onclick="renderBlockDiagram(currentBlockIndex - 1)">&#10094;</button>
+          <span class="visual-nav-count">${currentBlockIndex + 1} / ${currentBlockDiagrams.length}</span>
+          <button type="button" class="visual-nav-btn" aria-label="Next block diagram" onclick="renderBlockDiagram(currentBlockIndex + 1)">&#10095;</button>
+        `;
+      } else {
+        blockNav.style.display = "none";
+        blockNav.innerHTML = "";
+      }
+    }
 
     function handleImgError(img) {
       img.style.display = "none";
@@ -770,13 +869,14 @@
       });
       goToSlide(0);
 
-      // Block Diagram & Tech Stack Images
-      blockBox.innerHTML = `
-        <img src="${p.blockDiagram}" alt="Block Diagram" onclick="openZoom('${p.blockDiagram}', '${p.title} — Block Diagram')" onerror="handleImgError(this)" />
-        <div class="img-placeholder">Block Diagram<code>${p.blockDiagram}</code></div>
-      `;
+      // Block Diagram(s) & Tech Stack Images
+      currentProjectRef = p;
+      currentBlockDiagrams = Array.isArray(p.blockDiagrams) ? p.blockDiagrams : [p.blockDiagram];
+      renderBlockDiagram(0);
+
+      const safeTitle = p.title.replace(/'/g, "\\'");
       techBox.innerHTML = `
-        <img src="${p.techStack}" alt="Technical Stack" onclick="openZoom('${p.techStack}', '${p.title} — Technical Stack')" onerror="handleImgError(this)" />
+        <img src="${p.techStack}" alt="Technical Stack" onclick="openZoom('${p.techStack}', '${safeTitle} — Technical Stack')" onerror="handleImgError(this)" />
         <div class="img-placeholder">Technical Stack Image<code>${p.techStack}</code></div>
       `;
 
